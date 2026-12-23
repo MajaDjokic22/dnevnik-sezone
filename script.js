@@ -5,7 +5,7 @@ const privateFields = {
     seasonShifts: "shifts"
 };
 const VAULT_ITERATIONS = 600000;
-const MIN_PASSWORD_LENGTH = 12;
+const MIN_PASSWORD_LENGTH = 4;
 let privateData = null;
 let vaultKey = null;
 let activeAccount = null;
@@ -233,7 +233,7 @@ function requestVaultPassword(title, detail, confirmNew = false) {
         form.addEventListener("submit", function(event) {
             event.preventDefault();
             if (confirmNew && (secret.value.length < MIN_PASSWORD_LENGTH || secret.value !== confirmation.value)) {
-                message.textContent = "Lozinka mora imati najmanje 12 karaktera i oba unosa moraju biti ista.";
+                message.textContent = "Lozinka mora imati najmanje 4 karakterai oba unosa moraju biti ista.";
                 return;
             }
             finish(secret.value);
@@ -1693,3 +1693,13 @@ backupFile.addEventListener("change", async function() {
         backupFile.value = "";
     }
 });
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(function(error) {
+                console.error(error);
+            });
+    });
+}
