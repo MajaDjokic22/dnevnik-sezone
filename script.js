@@ -279,7 +279,7 @@ const isFirstRun = account === null;
 
 if (isFirstRun) {
     loginButton.textContent = "Kreiraj nalog";
-    password.placeholder = "Najmanje 12 karaktera";
+    password.placeholder = "Najmanje 4 karaktera";
     password.minLength = MIN_PASSWORD_LENGTH;
 } else {
     loginButton.textContent = "Prijavi se";
@@ -358,7 +358,7 @@ loginForm.addEventListener("submit", async function(event) {
     try {
         if (isFirstRun) {
             if (enteredPassword.length < MIN_PASSWORD_LENGTH) {
-                loginError.textContent = "Lozinka mora imati najmanje 12 karaktera!";
+                loginError.textContent = "Lozinka mora imati najmanje 4 karaktera!";
                 return;
             }
             // Početak novog lokalnog naloga. Ako postoje stari lokalni zapisi,
@@ -390,7 +390,7 @@ loginForm.addEventListener("submit", async function(event) {
                 if (enteredPassword.length < MIN_PASSWORD_LENGTH) {
                     newPassword = await requestVaultPassword(
                         "Postavi jaču lozinku",
-                        "Tvoji postojeći podaci će se prenijeti. Unesi i ponovi novu lozinku od najmanje 12 karaktera.",
+                        "Tvoji postojeći podaci će se prenijeti. Unesi i ponovi novu lozinku od najmanje 4 karaktera.",
                         true
                     );
                     if (newPassword === null) {
