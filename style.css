@@ -1,0 +1,845 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: #FAF7F0;
+    color: #594568;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:url(images/jahorina.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.login-container {
+    width: 90%;
+    max-width: 400px;
+    padding: 15px;
+    background-color: rgba(250, 247, 240, 0.75);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+.login-header{
+     text-align: center;
+    margin-bottom: 20px;
+}
+.login-header h1 {
+   
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #594568;
+    
+}
+.login-header h2 {
+font-size: 25px;
+    font-weight: 600;
+    color: #594568;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+.login-header p {
+    font-size: 12px;
+    font-weight: 200;
+    color: #6c567d;
+    margin-top: 3px;
+    margin-bottom: 3px;
+      line-height: 1.5;
+      font-style: italic;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #594568;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 15px;
+    background-color: white;
+    border: 1px solid #D8CBE5;
+    border-radius: 12px;
+    color: #594568;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: #8972A5;
+    box-shadow: 0 0 0 3px rgba(137, 114, 165, 0.2);
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: #8972A5;
+    cursor: pointer;
+}
+.remember-me label {
+    cursor: pointer;
+}
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #8972A5;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.error-message {
+    color: #C0392B;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+body.home-mode {
+    background-image: none;
+    background-color: #f5ebf7;
+    display: block;
+}
+
+
+.home-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 5px ;
+    border: #8972A5;
+    
+}
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    
+    width: 100%;
+    padding: 20px;
+    background-color: #E1D5F0;
+    color: #594568;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.card-icon {
+    font-size: 36px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 35px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.card-description {
+    font-size: 17px;
+}
+
+.home-card:hover {
+    background-color: #D3C2E7;
+}
+
+.home-container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 25px;
+}
+
+
+.home-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.home-nav button {
+    width: 40px;
+    height: 40px;
+    background-color: #E1D5F0;
+    color: #594568;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px;
+    cursor: pointer;
+    
+}
+.app-page {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.app-page h1 {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 30px;
+}
+.settings-card {
+    background-color: #FFFFFF;
+    border: 1px solid #D8CBE5;
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(89, 69, 104, 0.08);
+}
+
+.settings-card h2 {
+    font-size: 23px;
+    color: #594568;
+    margin-bottom: 20px;
+}
+.shift-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.first-shift {
+    background-color: #F9E8A0;
+}
+
+.second-shift {
+    background-color: #CDE8C9;
+}
+
+.shift-symbol {
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 25px;
+    text-align: center;
+}
+
+.shift-info span:last-child {
+    margin-left: auto;
+    text-align: right;
+}
+.save-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #8972A5;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 20px;
+}
+.page-header {
+    display: grid;
+    grid-template-columns: 42px 1fr 42px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    text-align: center;
+}
+
+.back-btn {
+    width: 42px;
+    height: 42px;
+    background-color: white;
+    color: #594568;
+    border: 1px solid #D8CBE5;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+#logout-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+
+#logout-btn {
+    background-color: #F5D4E7;
+    color: #A65D75;
+}
+#settings-message {
+    color: #487B44;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#settings-message:empty {
+    display: none;
+}
+
+.month-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.month-selector h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+
+.month-selector button {
+    background-color: white;
+    color: #594568;
+    border: 1px solid #D3C2E7;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+}
+
+.total-card {
+    background-color: #E1D5F0;
+    color: #594568;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.total-card strong {
+    margin: 0;
+    font-size: 18px;
+}
+
+.total-card h2 {
+    font-size: 36px;
+    margin: 10px 0 0;
+}
+
+.earnings-list {
+    background-color: white;
+    border: 1px solid #D8CBE5;
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+
+.earning-row {
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    padding: 18px 0;
+    gap: 10px;
+    border-bottom: 1px solid #E1D5F0;
+}
+
+.earning-row:last-child {
+    border-bottom: none;
+}
+
+.earning-row strong {
+    color: #594568;
+    white-space: nowrap;
+}
+
+.earnings-actions{
+  display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.earnings-actions button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#add-earnings-btn
+{
+    background-color:#8972A5;
+    color: #CDE8C9;
+}
+#earnings-history-btn{
+   background-color: #CDE8C9;
+    color: #8972A5;
+
+}
+
+#add-earnings-form .input-group {
+    margin-bottom: 18px;
+}
+
+#add-earnings-form input,
+#add-earnings-form select,
+#add-earnings-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D3C2E7;
+    border-radius: 10px;
+    background-color: #FAF7FC;
+    color: #594568;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#add-earnings-form input:focus,
+#add-earnings-form select:focus,
+#add-earnings-form textarea:focus {
+    outline: 2px solid #8972A5;
+    border-color: #8972A5;
+}
+
+#earning-note {
+    resize: vertical;
+    min-height: 80px;
+}
+
+
+#history-month {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #D8CBE5;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.history-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.history-card strong {
+    color: #594568;
+    white-space: nowrap;
+}
+
+.history-card p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 14px;
+    color: #8972A5;
+}
+
+.history-card p:empty {
+    display: none;
+}
+
+.delete-earning-btn {
+    grid-column: 2;
+    background-color: #F5DCE3;
+    color: #A34D65;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.delete-earning-btn:hover {
+    background-color: #EFC5D1;
+}
+.history-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.edit-earning-btn {
+    background-color: #E1D5F0;
+    color: #594568;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+}
+.calendar-card {
+    background-color: white;
+    border: 1px solid #D8CBE5;
+    border-radius: 20px;
+    padding: 12px;
+}
+
+.calendar-weekdays,
+#calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 12px;
+    text-align: center;
+    color: #594568;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 52px;
+    padding: 5px 2px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+
+    background-color: #FAF7FC;
+    color: #594568;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.calendar-day strong {
+    font-size: 12px;
+}
+
+.calendar-day:hover {
+    border-color: #8972A5;
+}
+
+.calendar-day.today {
+    border: 2px solid #8972A5;
+}
+
+[data-shift="first"] {
+    background-color: #F9E8A0;
+}
+
+[data-shift="second"] {
+    background-color: #CDE8C9;
+}
+
+[data-shift="rental"] {
+    background-color: #CDE3F7;
+}
+
+[data-shift="free"] {
+    background-color: #F5D4E7;
+}
+
+[data-shift="combined"] {
+    background-color: #F3BDBB;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.calendar-legend span {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #594568;
+}
+
+#calendar-shift-form {
+    margin-top: 20px;
+}
+
+#calendar-shift-form .input-group {
+    margin-bottom: 18px;
+}
+
+#calendar-shift-form select,
+#calendar-shift-form textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #FAF7FC;
+    border: 1px solid #D3C2E7;
+    border-radius: 10px;
+    color: #594568;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+#shift-note {
+    resize: vertical;
+}
+
+.calendar-form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.calendar-form-actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#cancel-shift-btn {
+    background-color: #E1D5F0;
+    color: #594568;
+}
+
+#delete-shift-btn {
+    background-color: #F5DCE3;
+    color: #A34D65;
+}
+
+#calendar-page [hidden] {
+    display: none;
+}
+
+#statistics-period {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #D3C2E7;
+    border-radius: 12px;
+    background-color: white;
+    color: #594568;
+    font-family: inherit;
+    font-size: 17px;
+}
+
+.statistics-days {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-work-card,
+.stat-free-card {
+    padding: 20px 10px;
+    border-radius: 18px;
+    text-align: center;
+    color: #594568;
+}
+
+.stat-work-card {
+    background-color: #CDE8C9;
+}
+
+.stat-free-card {
+    background-color: #F5D4E7;
+}
+
+.statistics-days h2 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.statistics-days p {
+    margin: 6px 0 0;
+}
+
+#statistics-page .settings-card {
+    margin-bottom: 20px;
+}
+
+.stat-shift {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    color: #594568;
+}
+
+.stat-month-row {
+    margin-bottom: 18px;
+}
+
+.stat-month-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: #594568;
+}
+
+.stat-bar {
+    height: 10px;
+    background-color: #F3EAF7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background-color: #8972A5;
+    border-radius: 10px;
+}
+
+#statistics-page [hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+
+    .app-page {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .home-container {
+        padding: 16px;
+    }
+
+    .home-card {
+        padding: 22px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .card-title {
+        font-size: 23px;
+    }
+
+    .card-description {
+        font-size: 14px;
+    }
+
+    .total-card h2 {
+        font-size: 32px;
+    }
+
+    .earning-row {
+        gap: 8px;
+        padding: 15px 0;
+    }
+
+    .calendar-card {
+        padding: 8px;
+    }
+
+    .calendar-weekdays,
+    #calendar-days {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .calendar-day strong {
+        font-size: 11px;
+    }
+
+    .calendar-legend span {
+        font-size: 12px;
+    }
+
+    .month-selector button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .stat-shift {
+        gap: 8px;
+    }
+
+    input, select, textarea {
+        min-width: 0;
+    }
+}
+
+.backup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 7px;
+}
+
+.backup-actions button {
+    width: 100%;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1px solid #D3C2E7;
+    border-radius: 10px;
+    background-color: #E1D5F0;
+    color: #594568;
+    cursor: pointer;
+}
+
+.backup-actions button:hover {
+    background-color: #D3C2E7;
+}
+
+#backup-message {
+    color: #594568;
+    text-align: center;
+    font-size: 14px;
+}

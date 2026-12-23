@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>DNEVNIK SEZONE</h1>
+            <h2> 26/27 </h2>
+            <p>Dobra organizacija je ključ uspjeha</p>
+    </div>
+    <form id="login-form">
+        <div class="input-group">
+    <label for="username">Korisničko ime</label>
+    <input type="text" 
+           id="username" 
+           name="username" 
+           placeholder="Unesi korisničko ime"
+           required>
+    </div>
+    <div class="input-group">
+    <label for="password">Lozinka</label>
+    <input type="password"
+           id="password"
+           name="password"
+           placeholder="Unesi lozinku"
+           required>
+    </div>
+     
+
+    <div class="remember-me">
+    <input type="checkbox" id="remember" name="remember">
+    <label for="remember">Zapamti me</label>
+    </div>
+    <button type="submit" class="login-btn">
+    Prijavi se
+    </button>
+
+<p id="login-error" class="error-message"></p>
+
+</form>
+</div>
+
+<main id="home-page" class="home-container" hidden>
+
+    <nav class="home-nav">
+
+    <button type="button" id="statistics-btn" title="Statistika" aria-label="Statistika">
+        📊
+    </button>
+
+    <button type="button" id="settings-btn" title="Podešavanja" aria-label="Podešavanja">
+        ⚙
+    </button>
+
+</nav>
+
+    <header class="login-header">
+        <h1>Dnevnik sezone</h1>
+        <h2>26/27</h2>
+        <p>Dobra organizacija je ključ uspjeha.</p>
+    </header>
+   <div class="home-cards">
+
+    <button type="button" class="home-card" id="calendar-btn">
+        <span class="card-icon">📅</span>
+        <span class="card-title">Moj kalendar</span>
+        <span class="card-description">Organizuj svoje smjene</span>
+    </button>
+
+    <button type="button" class="home-card" id="earnings-btn">
+        <span class="card-icon">💰</span>
+        <span class="card-title">Moja zarada</span>
+        <span class="card-description">Prati svoje prihode</span>
+    </button>
+    
+</div>
+
+</main>
+
+<section id="settings-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn"
+                aria-label="Nazad">←</button>
+
+        <h1>Podešavanja</h1>
+    </header>
+
+    <form id="settings-form">
+
+    <div class="settings-card">
+        <h2>Finansije</h2>
+
+        <div class="input-group">
+    <label for="monthly-salary">Mjesečna plata (KM)</label>
+    <input type="number"
+           id="monthly-salary"
+           name="monthly-salary"
+           placeholder="Unesi iznos plate"
+           min="0"
+           step="0.01"
+           required>
+</div>
+<div class="input-group">
+    <label for="day-rate">Dnevno čuvanje (KM/h)</label>
+    <input type="number"
+           id="day-rate"
+           name="day-rate"
+           placeholder="Unesi dnevnu satnicu"
+           min="0"
+           step="0.01"
+           required>
+</div>
+
+<div class="input-group">
+    <label for="night-rate">Noćno čuvanje (KM/h)</label>
+    <input type="number"
+           id="night-rate"
+           name="night-rate"
+           placeholder="Unesi noćnu satnicu"
+           min="0"
+           step="0.01"
+           required>
+</div>
+
+    
+    <div class="input-group">
+    <label for="rental-rate">Mjesečna naknada za rental (KM)</label>
+    <input type="number"
+           id="rental-rate"
+           name="rental-rate"
+           placeholder="Unesi iznos naknade"
+           min="0"
+           step="0.01">
+</div>
+</div>
+<div class="settings-card">
+    <h2>Radno vrijeme</h2>
+
+    <div class="shift-info first-shift">
+        <span class="shift-symbol">I</span>
+        <span>Prva smjena</span>
+        <span>08:00 – 15:30</span>
+    </div>
+
+    <div class="shift-info second-shift">
+        <span class="shift-symbol">II</span>
+        <span>Druga smjena</span>
+        <span>15:30 – 22:00</span>
+    </div>
+</div>
+<button type="submit" class="save-btn">
+    Sačuvaj podešavanja
+</button>
+
+    <p id="settings-message"></p>
+
+</form>
+
+<div class="settings-card">
+
+    <h2>Sigurnosna kopija</h2>
+
+    <div class="backup-actions">
+
+        <button type="button" id="export-backup-btn">
+            📥 Izvezi podatke
+        </button>
+
+        <button type="button" id="import-backup-btn">
+            📤 Uvezi podatke
+        </button>
+
+        <input type="file" id="backup-file"
+               accept=".json,application/json" hidden>
+
+    </div>
+
+    <p id="backup-message"></p>
+
+</div>
+
+<div class="settings-card">
+
+    <h2>Korisnički nalog</h2>
+
+    <button type="button" id="logout-btn">
+        Odjavi se
+    </button>
+
+</div>
+
+</section>
+
+<section id="earnings-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn"
+                aria-label="Nazad">←</button>
+
+        <h1>Moja zarada</h1>
+    </header>
+
+    <div class="month-selector">
+
+    <button type="button" id="prev-earnings-month">
+        ❮
+    </button>
+
+    <h2 id="earnings-month"></h2>
+
+    <button type="button" id="next-earnings-month">
+        ❯
+    </button>
+
+</div>
+
+<div class="total-card">
+    <strong>UKUPNA MJESEČNA ZARDA</strong>
+    <h2 id="total-earnings">0,00 KM</h2>
+</div>
+
+<div class="earnings-list">
+
+    <div class="earning-row">
+        <span>💰 Fiksna plata</span>
+        <strong id="salary-earnings">0,00 KM</strong>
+    </div>
+
+    <div class="earning-row">
+        <span>💸 Bakšiš</span>
+        <strong id="tips-earnings">0,00 KM</strong>
+    </div>
+
+    <div class="earning-row">
+        <span>☀️ Dnevna čuvanja</span>
+        <strong id="day-earnings">0,00 KM</strong>
+    </div>
+
+    <div class="earning-row">
+        <span>🌙 Noćna čuvanja</span>
+        <strong id="night-earnings">0,00 KM</strong>
+    </div>
+
+    <div class="earning-row">
+        <span>❄️ Naknada za rental</span>
+        <strong id="rental-earnings">0,00 KM</strong>
+    </div>
+
+    <div class="earning-row">
+        <span>✨ Ostalo</span>
+        <strong id="other-earnings">0,00 KM</strong>
+    </div>
+
+</div>
+
+<div class="earnings-actions">
+
+    <button type="button" id="add-earnings-btn">
+        + Dodaj zaradu
+    </button>
+
+    <button type="button" id="earnings-history-btn">
+        Vidi istoriju zarade
+    </button>
+
+</div>
+</section>
+
+<section id="add-earnings-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn">←</button>
+        <h1>Dodaj zaradu</h1>
+    </header>
+
+    <form id="add-earnings-form" class="settings-card">
+
+        <div class="input-group">
+            <label for="earning-date">Datum</label>
+            <input type="date" id="earning-date" required>
+        </div>
+
+        <div class="input-group">
+            <label for="earning-category">Kategorija</label>
+
+            <select id="earning-category" required>
+                <option value="">Izaberi kategoriju</option>
+                <option value="tips">💸 Bakšiš</option>
+                <option value="day">☀️ Dnevno čuvanje</option>
+                <option value="night">🌙 Noćno čuvanje</option>
+                <option value="rental">❄️ Rental</option>
+                <option value="other">✨ Ostalo</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="earning-amount">Iznos (KM)</label>
+            <input type="number" id="earning-amount"
+                   min="0.01" step="0.01">
+        </div>
+
+        <div class="input-group">
+            <label for="earning-note">Napomena</label>
+            <textarea id="earning-note"
+                      placeholder="Unesi napomenu..."
+                      rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Sačuvaj zaradu
+        </button>
+        <p id="earning-message"></p>
+    </form>
+
+</section>
+<section id="earnings-history-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn">←</button>
+        <h1>Istorija zarade</h1>
+    </header>
+
+    <h2 id="history-month"></h2>
+
+    <div id="history-list"></div>
+
+</section>
+
+<section id="calendar-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn"
+                aria-label="Nazad">←</button>
+        <h1>Moj kalendar</h1>
+    </header>
+
+    <div class="month-selector">
+        <button type="button" id="prev-calendar-month">❮</button>
+        <h2 id="calendar-month"></h2>
+        <button type="button" id="next-calendar-month">❯</button>
+    </div>
+
+    <div class="calendar-card">
+
+        <div class="calendar-weekdays">
+            <span>Pon</span>
+            <span>Uto</span>
+            <span>Sri</span>
+            <span>Čet</span>
+            <span>Pet</span>
+            <span>Sub</span>
+            <span>Ned</span>
+        </div>
+
+        <div id="calendar-days"></div>
+
+    </div>
+
+    <div class="calendar-legend">
+        <span data-shift="first">I – Prva smjena</span>
+        <span data-shift="second">II – Druga smjena</span>
+        <span data-shift="rental">❄️ Rental</span>
+        <span data-shift="free">S – Slobodan dan</span>
+        <span data-shift="combined">❄️🧒 Rental + igraonica</span>
+    </div>
+
+    <form id="calendar-shift-form" class="settings-card" hidden>
+
+        <h2 id="selected-calendar-date"></h2>
+
+        <div class="input-group">
+            <label for="shift-type">Smjena</label>
+
+            <select id="shift-type" required>
+                <option value="">Izaberi smjenu</option>
+                <option value="first">I – Prva smjena</option>
+                <option value="second">II – Druga smjena</option>
+                <option value="rental">❄️ Rental</option>
+                <option value="free">S – Slobodan dan</option>
+                <option value="combined">❄️🧒 Rental + igraonica</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="shift-note">Napomena</label>
+            <textarea id="shift-note"
+                      rows="3"
+                      placeholder="Unesi napomenu..."></textarea>
+        </div>
+
+        <button type="submit" class="save-btn">
+            Sačuvaj smjenu
+        </button>
+
+        <div class="calendar-form-actions">
+            <button type="button" id="cancel-shift-btn">
+                Odustani
+            </button>
+
+            <button type="button" id="delete-shift-btn" hidden>
+                🗑️ Obriši
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<section id="statistics-page" class="app-page" hidden>
+
+    <header class="page-header">
+        <button type="button" class="back-btn">←</button>
+        <h1>Statistika</h1>
+    </header>
+
+    <select id="statistics-period">
+        <option value="all">Cijela sezona 26/27</option>
+        <option value="2026-12">Decembar 2026.</option>
+        <option value="2027-01">Januar 2027.</option>
+        <option value="2027-02">Februar 2027.</option>
+        <option value="2027-03">Mart 2027.</option>
+    </select>
+
+    <div class="total-card">
+        <p>Ukupna zarada sa očekivanom platom</p>
+        <h2 id="stat-total">0,00 KM</h2>
+    </div>
+
+    <div class="statistics-days">
+
+        <div class="stat-work-card">
+            <h2 id="stat-work-days">0</h2>
+            <p>Radni dani</p>
+        </div>
+
+        <div class="stat-free-card">
+            <h2 id="stat-free-days">0</h2>
+            <p>Slobodni dani</p>
+        </div>
+
+    </div>
+
+    <div class="settings-card" id="stat-monthly-card">
+
+        <h2>Zarada po mjesecima</h2>
+
+        <div id="stat-monthly-list"></div>
+
+    </div>
+
+    <div class="settings-card">
+
+        <h2>Zarada po kategorijama</h2>
+
+        <div class="earning-row">
+            <span>💰 Plata</span>
+            <strong id="stat-salary">0,00 KM</strong>
+        </div>
+
+        <div class="earning-row">
+            <span>💸 Bakšiš</span>
+            <strong id="stat-tips">0,00 KM</strong>
+        </div>
+
+        <div class="earning-row">
+            <span>☀️ Dnevna čuvanja</span>
+            <strong id="stat-day">0,00 KM</strong>
+        </div>
+
+        <div class="earning-row">
+            <span>🌙 Noćna čuvanja</span>
+            <strong id="stat-night">0,00 KM</strong>
+        </div>
+
+        <div class="earning-row">
+            <span>❄️ Rental</span>
+            <strong id="stat-rental">0,00 KM</strong>
+        </div>
+
+        <div class="earning-row">
+            <span>✨ Ostalo</span>
+            <strong id="stat-other">0,00 KM</strong>
+        </div>
+
+    </div>
+
+    <div class="settings-card">
+
+        <h2>Raspored smjena</h2>
+
+        <div class="stat-shift" data-shift="first">
+            <span>I – Prva smjena</span>
+            <strong id="stat-first-shifts">0</strong>
+        </div>
+
+        <div class="stat-shift" data-shift="second">
+            <span>II – Druga smjena</span>
+            <strong id="stat-second-shifts">0</strong>
+        </div>
+
+        <div class="stat-shift" data-shift="rental">
+            <span>❄️ Rental</span>
+            <strong id="stat-rental-shifts">0</strong>
+        </div>
+
+        <div class="stat-shift" data-shift="combined">
+            <span>❄️🧒 Rental + igraonica</span>
+            <strong id="stat-combined-shifts">0</strong>
+        </div>
+
+    </div>
+
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
